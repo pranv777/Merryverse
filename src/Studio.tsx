@@ -8,7 +8,16 @@ import {templates,cardColors} from './templates';
 import {Card,blank,encode,isGalleryPhoto} from './share';
 import {selectDesign,type StudioDraft} from './draft';
 import {normalizePhotoCrop,type PhotoCrop} from './photoCrop';
-const ideas=[blank.msg,'Plum cake, carols and you. Merry Christmas!','Sending sea breeze and starlight your way.','Wish you were walking these lanes with me.'];
+const ideas=[
+  'Merry Christmas! Hope you get the biggest slice of plum cake.',
+  'Wishing you a Christmas full of good food and well-earned rest.',
+  'Grateful to have you in my life. Merry Christmas!',
+  'Sending you a little Christmas cheer from Fort Kochi.',
+  'Hope your Christmas is as fun as our catch-ups.',
+  'Merry Christmas! Save some cake for our next visit.',
+  'Christmas always brings back happy memories with you.',
+  'Wishing you good health, happy days, and plenty to celebrate.',
+];
 export default function Studio({draft,setDraft}:{draft:StudioDraft;setDraft:Dispatch<SetStateAction<StudioDraft>>}){
   const{card,upload,colors}=draft;
   const[note,setNote]=useState('');
