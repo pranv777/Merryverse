@@ -116,6 +116,22 @@ html{scroll-behavior:smooth}body{background:#1c0d0a;color:#fbf1df;font-family:'D
 .orientation-landscape.layout-village .card-kicker{font-size:1.3cqw}
 .orientation-landscape.layout-village .card-heading p,.orientation-landscape.layout-snowflake .card-heading p,.orientation-landscape.layout-gift .card-heading p,.orientation-landscape.layout-postage .card-heading p{font-size:1.4cqw;letter-spacing:.17cqw}
 
+/* New Year designs use the same editable photo and greeting layout. */
+.layout-fireworks{background-image:radial-gradient(ellipse at 0 0,#d2ab4433,transparent 55%),radial-gradient(ellipse at 100% 100%,#b16ac425,transparent 55%)}
+.layout-fireworks .card-photo{border-radius:12cqw 12cqw 0 0;border:.7cqw solid var(--card-gold)}
+.layout-confetti .card-photo{border:1.3cqw solid #fff8e6;outline:.55cqw dashed var(--card-gold);outline-offset:.5cqw;box-shadow:1cqw 1.5cqw 0 #c56b5833;border-radius:2cqw}
+.layout-confetti .card-heading h3{font-style:normal}
+.layout-midnight .card-photo{border:.8cqw double var(--card-gold);clip-path:polygon(7% 0,93% 0,100% 7%,100% 93%,93% 100%,7% 100%,0 93%,0 7%)}
+.layout-midnight .card-heading h3{font-style:normal;letter-spacing:-.04em}
+.layout-fireworks .card-kicker,.layout-confetti .card-kicker,.layout-midnight .card-kicker{display:none}
+.postcard.occasion-both .card-heading h3{font-size:5.6cqw;line-height:1.06}
+.postcard.occasion-both .card-heading p{font-size:1.5cqw;margin-top:1cqw}
+.postcard.orientation-landscape.occasion-both .card-heading h3{font-size:4.1cqw}
+.postcard.orientation-landscape.occasion-both .card-heading p{font-size:1.15cqw}
+.orientation-portrait.layout-classic:not(.occasion-christmas) .card-photo{border:.6cqw double var(--card-gold)}
+.orientation-portrait.layout-classic:not(.occasion-christmas) .card-heading .card-kicker{display:none}
+.orientation-portrait.layout-classic:not(.occasion-christmas) .card-heading h3{color:var(--card-gold)}
+
 /* The maker is a stationery desk. These styles stay outside the exported postcard. */
 .studio{position:relative;isolation:isolate;overflow:clip;padding:112px 24px 88px;background:#f0e9d8;color:#29463b;border-top:5px solid #d5be8e;background-image:radial-gradient(ellipse at 3% 32%,#d4dcc5 0,transparent 42%),radial-gradient(ellipse at 94% 62%,#e8cbaa55 0,transparent 40%),linear-gradient(135deg,#f8f2e4,#eee5d1)}
 .studio::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.065;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.8' filter='url(%23grain)'/%3E%3C/svg%3E")}
@@ -284,3 +300,26 @@ html{scroll-behavior:smooth}body{background:#1c0d0a;color:#fbf1df;font-family:'D
 @keyframes slide{0%{opacity:0;transform:scale(1)}8%,33%{opacity:1}42%,100%{opacity:0;transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 @media(prefers-reduced-motion:reduce){.studio-lantern-sway{transform:none}.studio-fairy-light{opacity:.85}}
+
+.music-toggle{display:none}
+.desktop-music-control .music-toggle{display:inline-flex;position:fixed;right:16px;bottom:16px;z-index:30}
+.maker-nav-actions{display:flex;align-items:center;gap:10px}
+/* Keep the same actions available throughout the single-column mobile editor. */
+@media(max-width:800px){
+  .maker-page{--mobile-nav-height:60px;--mobile-actions-height:63px;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+  .maker-page .maker-nav{position:sticky;top:0;z-index:40;box-sizing:border-box;height:calc(var(--mobile-nav-height) + env(safe-area-inset-top,0px));padding:calc(7px + env(safe-area-inset-top,0px)) 14px 7px;gap:8px;flex-shrink:0}
+  .music-toggle{position:static;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;padding:0;border:1px solid #ccb982;border-radius:4px;background:#f0c36a;color:#294638;flex-shrink:0}
+  .desktop-music-control{display:none}
+  .home-nav-links{gap:8px}
+  .maker-page>main{flex:1;min-height:0;margin-top:var(--mobile-actions-height);overflow-y:auto;overscroll-behavior-y:contain;scroll-padding-block:16px 24px}
+  .maker-page .studio{padding-top:64px}
+  .studio-action-bar{position:fixed;top:calc(var(--mobile-nav-height) + env(safe-area-inset-top,0px));left:0;right:0;z-index:20;padding:9px max(12px,env(safe-area-inset-right,0px)) 9px max(12px,env(safe-area-inset-left,0px));background:#f8f2e5;border-bottom:1px solid #d8cdb5;box-shadow:0 4px 14px #473e2514}
+  .studio-action-bar .studio-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:580px;margin:0 auto}
+  .studio-action-bar .btn{justify-content:center;min-width:0;min-height:44px;padding:10px 6px;font-size:12px;gap:6px;white-space:nowrap}
+  .studio-action-bar .btn svg{width:16px;height:16px;flex-shrink:0}
+  .studio-action-bar .studio-status{max-width:580px;max-height:84px;overflow:auto;margin:7px auto 0;min-height:0;text-align:left}
+  .studio-action-bar .studio-status:empty{display:none}
+  .maker-page .studio-controls,.maker-page .studio-preview{scroll-margin-top:16px}
+  .maker-page .studio input,.maker-page .studio textarea,.maker-page .studio button{scroll-margin-top:16px;scroll-margin-bottom:20px}
+}
+@media(max-width:360px){.studio-action-bar .btn{font-size:11px;gap:4px}.studio-action-bar .studio-actions{gap:6px}}

@@ -3,7 +3,7 @@ export interface Box{left:number;top:number;width:number;height:number}
 export type Orientation='landscape'|'portrait';
 export interface TemplateFrame{ratio:string;message:Box;names:Box;photo:Box;heading?:Box}
 export interface Template{
-  name:string;description:string;layout:'classic'|'holly'|'lanterns'|'polaroid'|'ornaments'|'wreath'|'postage'|'village'|'snowflake'|'gift';
+  name:string;description:string;layout:'classic'|'holly'|'lanterns'|'polaroid'|'ornaments'|'wreath'|'postage'|'village'|'snowflake'|'gift'|'fireworks'|'confetti'|'midnight';
   ratio:string;message:Box;names:Box;photo:Box;heading?:Box;defaultColor:string;overlay?:string;title?:string;subtitle?:string;
 }
 export const cardColors=[
@@ -36,10 +36,19 @@ export const templates:Template[]=[
    heading:{left:10,top:5,width:80,height:15},photo:{left:14,top:23,width:72,height:54},message:{left:14,top:81,width:72,height:10},names:{left:8,top:95,width:84,height:3}},
   {name:'Wrapped with love',description:'A photograph wrapped like a present, with satin-style ribbons, a bow and a little gift tag.',layout:'gift',ratio:'3 / 4',defaultColor:'#671e2b',subtitle:'WRAPPED WITH LOVE',
    heading:{left:10,top:14,width:80,height:12},photo:{left:15,top:29,width:70,height:52.5},message:{left:15,top:85,width:70,height:7},names:{left:8,top:95,width:84,height:3}},
+  {name:'Fireworks over Kochi',description:'Golden firework bursts, a midnight sky and an arched photo window for a bright New Year.',layout:'fireworks',ratio:'3 / 4',defaultColor:'#172b48',
+   heading:{left:10,top:6,width:80,height:16},photo:{left:14,top:27,width:72,height:54},message:{left:12,top:84,width:76,height:8},names:{left:8,top:95,width:84,height:3}},
+  {name:'Confetti wishes',description:'Colourful confetti, curling streamers and a playful stitched photo border.',layout:'confetti',ratio:'3 / 4',defaultColor:'#f7edda',
+   heading:{left:10,top:7,width:80,height:16},photo:{left:15,top:28,width:70,height:52.5},message:{left:12,top:84,width:76,height:8},names:{left:8,top:95,width:84,height:3}},
+  {name:'Midnight toast',description:'An Art Deco frame, a clock striking midnight and crisp geometric details.',layout:'midnight',ratio:'3 / 4',defaultColor:'#252838',
+   heading:{left:12,top:13,width:76,height:13},photo:{left:16,top:30,width:68,height:51},message:{left:14,top:84,width:72,height:8},names:{left:8,top:95,width:84,height:3}},
 ];
 
 // Landscape is composed beside the photo rather than stretching the portrait artwork.
 const landscapeFrames:Record<Template['layout'],TemplateFrame>={
+  fireworks:{ratio:'4 / 3',photo:{left:8,top:23,width:45,height:60},heading:{left:60,top:23,width:32,height:28},message:{left:60,top:57,width:32,height:24},names:{left:60,top:86,width:32,height:9}},
+  confetti:{ratio:'4 / 3',photo:{left:53,top:22,width:40,height:53.3333333},heading:{left:8,top:22,width:36,height:28},message:{left:8,top:56,width:36,height:24},names:{left:8,top:86,width:36,height:9}},
+  midnight:{ratio:'4 / 3',photo:{left:9,top:24,width:42,height:56},heading:{left:59,top:24,width:32,height:28},message:{left:59,top:58,width:32,height:23},names:{left:59,top:86,width:32,height:9}},
   classic:{ratio:'4 / 3',photo:{left:8,top:17,width:46.5,height:62},heading:{left:60,top:22,width:32,height:30},message:{left:60,top:57,width:32,height:21},names:{left:60,top:84,width:32,height:9}},
   holly:{ratio:'4 / 3',photo:{left:9,top:20,width:45,height:60},heading:{left:60,top:23,width:31,height:30},message:{left:60,top:59,width:31,height:20},names:{left:60,top:85,width:31,height:9}},
   lanterns:{ratio:'4 / 3',photo:{left:8,top:24,width:47,height:62.6666667},heading:{left:60,top:27,width:32,height:28},message:{left:60,top:60,width:32,height:20},names:{left:60,top:86,width:32,height:9}},

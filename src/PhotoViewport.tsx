@@ -44,7 +44,7 @@ export default function PhotoViewport({src,crop,onChange}:{src:string;crop?:Phot
       const change=directions[event.key];if(!change)return;
       event.preventDefault();onChange(normalizePhotoCrop({...position,x:position.x+change[0],y:position.y+change[1]}));
     }}>
-    <img ref={image} src={src} alt="Your chosen Christmas card photo" draggable={false} className="w-full h-full object-cover"
+    <img ref={image} src={src} alt="Your chosen postcard photo" draggable={false} className="w-full h-full object-cover"
       style={{objectPosition:`${position.x}% ${position.y}%`,transform:`scale(${position.zoom})`,transformOrigin:`${position.x}% ${position.y}%`}}/>
   </div>;
 }

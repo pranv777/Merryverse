@@ -6,27 +6,28 @@ import StudioBackdrop from './StudioBackdrop';
 import ScrollablePicker from './ScrollablePicker';
 import {templates,cardColors} from './templates';
 import {Card,blank,encode,isGalleryPhoto} from './share';
-import {selectDesign,type StudioDraft} from './draft';
+import {selectDesign,selectOccasion,type StudioDraft} from './draft';
 import {normalizePhotoCrop,type PhotoCrop} from './photoCrop';
-const ideas=[
-  'Merry Christmas! Hope you get the biggest slice of plum cake.',
-  'Wishing you a Christmas full of good food and well-earned rest.',
-  'Grateful to have you in my life. Merry Christmas!',
-  'Sending you a little Christmas cheer from Fort Kochi.',
-  'Hope your Christmas is as fun as our catch-ups.',
-  'Merry Christmas! Save some cake for our next visit.',
-  'Christmas always brings back happy memories with you.',
-  'Wishing you good health, happy days, and plenty to celebrate.',
-];
+import {occasions,occasionOf,wishes,defaultWish,occasionGreeting,postcardFilename} from './occasions';
 export default function Studio({draft,setDraft}:{draft:StudioDraft;setDraft:Dispatch<SetStateAction<StudioDraft>>}){
   const{card,upload,colors}=draft;
+  const occasion=occasionOf(card.occasion),ideas=wishes[occasion];
   const[note,setNote]=useState('');
   const[photos,setPhotos]=useState<{src:string;name:string}[]>([]),[galleryError,setGalleryError]=useState(false);
   const[uploading,setUploading]=useState(false);
   const ref=useRef<HTMLDivElement>(null);
+  const actionBar=useRef<HTMLDivElement>(null);
   const template=templates[card.design]??templates[0];
   const color=card.color||template.defaultColor;
   const crop=normalizePhotoCrop(card.photoCrop),hasPhoto=!!(upload||card.photo);
+  useEffect(()=>{
+    const bar=actionBar.current,page=bar?.closest<HTMLElement>('.maker-page');
+    if(!bar||!page)return;
+    const measure=()=>page.style.setProperty('--mobile-actions-height',`${Math.ceil(bar.getBoundingClientRect().height)}px`);
+    measure();
+    const observer=new ResizeObserver(measure);observer.observe(bar);
+    return()=>{observer.disconnect();page.style.removeProperty('--mobile-actions-height')};
+  },[]);
   useEffect(()=>{
     const controller=new AbortController();
     fetch('/photo-gallery.json',{signal:controller.signal}).then(r=>{if(!r.ok)throw new Error('Gallery unavailable');return r.json()})
@@ -49,18 +50,18 @@ export default function Studio({draft,setDraft}:{draft:StudioDraft;setDraft:Disp
     await Promise.all(Array.from(ref.current!.querySelectorAll('img')).map(img=>img.decode()));
     return toPng(ref.current!,{pixelRatio:1728/ref.current!.offsetWidth});
   };
-  const download=async()=>{try{const a=document.createElement('a');a.href=await render();a.download='fort-kochi-christmas.png';a.click();setNote('Postcard downloaded')}catch{setNote('Download failed. Check that your chosen photo can load and try again.')}};
+  const download=async()=>{try{const a=document.createElement('a');a.href=await render();a.download=postcardFilename(occasion);a.click();setNote('Postcard downloaded')}catch{setNote('Download failed. Check that your chosen photo can load and try again.')}};
   const share=async()=>{
     if(hasUpload){
       try{
         const blob=await(await fetch(await render())).blob();
-        const file=new File([blob],'fort-kochi-christmas.png',{type:'image/png'});
+        const file=new File([blob],postcardFilename(occasion),{type:'image/png'});
         if(navigator.canShare?.({files:[file]})){await navigator.share({title:'Merryverse',files:[file]});return}
         await download();
       }catch(e){if((e as Error).name!=='AbortError')setNote('Could not share the image. Try Save image instead.')}
       return;
     }
-    if(!navigator.share)return copy();try{await navigator.share({title:'A Christmas postcard from Merryverse',url:link()})}catch(e){if((e as Error).name!=='AbortError')copy()}
+    if(!navigator.share)return copy();try{await navigator.share({title:`${occasionGreeting(occasion)} from Merryverse`,url:link()})}catch(e){if((e as Error).name!=='AbortError')copy()}
   };
   const readUpload=async(file?:File)=>{
     if(!file)return;
@@ -74,9 +75,9 @@ export default function Studio({draft,setDraft}:{draft:StudioDraft;setDraft:Disp
     }catch{setNote('This image could not be opened. Try another photo.')}finally{setUploading(false)}
   };
   return <section id="write" className="studio">
-    <StudioBackdrop/>
+    <StudioBackdrop occasion={occasion}/>
     <header className="studio-heading"><p className="studio-eyebrow">Merryverse</p>
-      <h1 className="serif page-title" data-page-title tabIndex={-1}>A little paper.<br/><em>A little Christmas magic.</em></h1>
+      <h1 className="serif page-title" data-page-title tabIndex={-1}>A little paper.<br/><em>A little festive magic.</em></h1>
       <p className="studio-intro">Pick a frame, add a memory, send a little love from Fort Kochi.</p>
       <div className="studio-heading-rule" aria-hidden="true"><span/>✧<span/></div>
     </header>
@@ -88,15 +89,20 @@ export default function Studio({draft,setDraft}:{draft:StudioDraft;setDraft:Disp
         </div>
         {hasPhoto&&<p className="studio-crop-tip"><Move size={13} aria-hidden="true"/>Drag the photo in your preview to reposition it.</p>}
         <p className="studio-desk-note serif">A keepsake from the coast, made by you.</p>
-        <div className="studio-actions flex flex-wrap justify-center gap-2"><button className="btn" onClick={share}><Share2 size={18}/>Send</button><button className="btn" onClick={copy}><Copy size={18}/>Copy link</button><button className="btn" onClick={download}><Download size={18}/>Save image</button></div>
-        <p role="status" className="studio-status break-all text-center">{note}</p></div>
+        <div ref={actionBar} className="studio-action-bar" role="group" aria-label="Postcard actions">
+          <div className="studio-actions flex flex-wrap justify-center gap-2"><button type="button" className="btn" onClick={share}><Share2 size={18} aria-hidden="true"/>Send</button><button type="button" className="btn" onClick={copy}><Copy size={18} aria-hidden="true"/>Copy link</button><button type="button" className="btn" onClick={download}><Download size={18} aria-hidden="true"/>Save image</button></div>
+          <p role="status" className="studio-status break-all text-center">{note}</p>
+        </div></div>
       <div className="studio-controls">
+        <fieldset><legend className="text-lg mb-3">Choose an occasion</legend><div className="flex flex-wrap gap-3">
+          {occasions.map(o=><button key={o.value} type="button" className="tab" aria-pressed={occasion===o.value} onClick={()=>{setDraft(d=>selectOccasion(d,o.value));setNote('')}}>{o.label}</button>)}
+        </div><p className="text-sm mt-2 opacity-80">Changes the card greeting and suggested wishes. Your own message stays yours.</p></fieldset>
         <fieldset><legend className="text-lg mb-3">Card orientation</legend><div className="flex flex-wrap gap-3">
           <button className="tab inline-flex items-center gap-2" aria-pressed={card.orientation==='landscape'} onClick={()=>set({orientation:'landscape'})}><span className="orientation-icon landscape-icon" aria-hidden="true"/>Landscape</button>
           <button className="tab inline-flex items-center gap-2" aria-pressed={card.orientation==='portrait'} onClick={()=>set({orientation:'portrait'})}><span className="orientation-icon portrait-icon" aria-hidden="true"/>Portrait</button>
         </div></fieldset>
         <fieldset><legend className="text-lg mb-3">1. Choose a design</legend><ScrollablePicker id="card-designs" label="Card designs" count={templates.length} kind="designs">{templates.map((t,i)=><button key={t.name} className={`template-choice ${card.design===i?'selected':''}`} aria-pressed={card.design===i} title={t.description} onClick={()=>chooseDesign(i)}>
-          <div className="pointer-events-none" aria-hidden="true"><Postcard card={{...blank,orientation:card.orientation,design:i,color:i===card.design?color:colors[i]||t.defaultColor,msg:'Christmas wishes',to:'you',from:'me'}}/></div><span>{t.name}</span>
+          <div className="pointer-events-none" aria-hidden="true"><Postcard card={{...blank,occasion,orientation:card.orientation,design:i,color:i===card.design?color:colors[i]||t.defaultColor,msg:defaultWish(occasion),to:'you',from:'me'}}/></div><span>{t.name}</span>
         </button>)}</ScrollablePicker></fieldset>
         <p className="text-sm opacity-80">{template.description}</p>
         <fieldset><legend className="text-lg mb-3">2. Pick your card colour</legend>

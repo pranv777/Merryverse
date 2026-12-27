@@ -25,7 +25,7 @@ describe('postcard photos and orientation',()=>{
     for(let design=0;design<templates.length;design++){
       const html=renderToStaticMarkup(<Postcard card={{...blank,design,orientation}}/>);
       expect(html).toContain('Your favourite memory');
-      expect(html).not.toContain('Your chosen Christmas card photo');
+      expect(html).not.toContain('Your chosen postcard photo');
       expect(html).not.toContain('/photos/scenery/fort-kochi-waterfront-christmas.png');
       expect(html).toContain(`orientation-${orientation}`);
     }
@@ -33,7 +33,7 @@ describe('postcard photos and orientation',()=>{
   it.each<Orientation>(['landscape','portrait'])('retains the chosen heritage photo in %s',orientation=>{
     const html=renderToStaticMarkup(<Postcard card={{...blank,design:0,orientation,photo:'/photos/scenery/fort-kochi-christmas-tree.jpg'}}/>);
     expect(html).toContain('src="/photos/scenery/fort-kochi-christmas-tree.jpg"');
-    expect(html).toContain('Your chosen Christmas card photo');
+    expect(html).toContain('Your chosen postcard photo');
   });
   it('repositions heritage decorations in landscape without stretching the whole frame',()=>{
     const html=renderToStaticMarkup(<Postcard card={{...blank,design:0}}/>);

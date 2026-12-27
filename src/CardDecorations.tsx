@@ -1,5 +1,6 @@
 import type {Template,Orientation} from './templates';
 import ExtraCardDecorations from './ExtraCardDecorations';
+import NewYearDecorations from './NewYearDecorations';
 
 function Holly({x,y,rotate=0}:{x:number;y:number;rotate?:number}){
   return <g transform={`translate(${x} ${y}) rotate(${rotate})`}>
@@ -18,6 +19,7 @@ function PaperStar({x,y,size=18,fill='var(--card-gold)'}:{x:number;y:number;size
   </g>;
 }
 export default function CardDecorations({layout,orientation}:{layout:Template['layout'];orientation:Orientation}){
+  if(['fireworks','confetti','midnight'].includes(layout))return <NewYearDecorations layout={layout} orientation={orientation}/>;
   if(['wreath','postage','village','snowflake','gift'].includes(layout))return <ExtraCardDecorations layout={layout} orientation={orientation}/>;
   if(orientation==='landscape')return <svg className={`card-decorations decorations-${layout}`} viewBox="0 0 400 300" aria-hidden="true">
     {(layout==='classic'||layout==='holly')&&<>
@@ -58,6 +60,7 @@ export default function CardDecorations({layout,orientation}:{layout:Template['l
     </>}
   </svg>;
   return <svg className={`card-decorations decorations-${layout}`} viewBox="0 0 300 400" aria-hidden="true">
+    {layout==='classic'&&<><rect x="9" y="9" width="282" height="382" fill="none" stroke="var(--card-gold)"/><rect x="14" y="14" width="272" height="372" fill="none" stroke="var(--card-gold)" strokeWidth=".5"/><path d="M58 342h184l-6 14 6 14H58l6-14Z" fill="#f6e7c3" stroke="var(--card-gold)"/></>}
     {layout==='holly'&&<>
       <rect x="9" y="9" width="282" height="382" rx="2" fill="none" stroke="var(--card-gold)" strokeWidth="1"/>
       <rect x="13" y="13" width="274" height="374" fill="none" stroke="var(--card-gold)" strokeWidth=".4"/>

@@ -1,5 +1,6 @@
 // Decorative paper stars and a postal mark keep the editor's artwork outside card exports.
-export default function StudioBackdrop(){
+import {occasionOf,type Occasion} from './occasions';
+export default function StudioBackdrop({occasion}:{occasion?:Occasion}){
   return <div className="studio-backdrop" aria-hidden="true">
     <svg className="studio-lanterns" viewBox="0 0 1440 280" fill="none" preserveAspectRatio="xMidYMin slice">
       <path d="M-20 18Q720 164 1460 18" stroke="#7a7855" strokeWidth="1.2"/>
@@ -31,7 +32,7 @@ export default function StudioBackdrop(){
       <g transform="rotate(-13 80 65)" stroke="currentColor"><circle cx="70" cy="65" r="52"/><circle cx="70" cy="65" r="45" strokeWidth=".6"/>
         <path d="M40 50h60M40 80h60" strokeWidth=".6"/>
         <text x="70" y="42" fill="currentColor" stroke="none" textAnchor="middle" fontSize="10" letterSpacing="1.5">FORT KOCHI</text>
-        <text x="70" y="72" fill="currentColor" stroke="none" textAnchor="middle" fontSize="22" fontFamily="serif">25 DEC</text>
+        <text x="70" y="72" fill="currentColor" stroke="none" textAnchor="middle" fontSize={occasionOf(occasion)==='both'?15:22} fontFamily="serif">{occasionOf(occasion)==='christmas'?'25 DEC':occasionOf(occasion)==='new-year'?'01 JAN':'DEC → JAN'}</text>
         <text x="70" y="96" fill="currentColor" stroke="none" textAnchor="middle" fontSize="8" letterSpacing="2">WITH LOVE</text>
       </g>
       {[45,59,73,87].map(y=><path key={y} d={`M114 ${y}q18-10 36 0t36 0 36 0`} stroke="currentColor" strokeWidth="1.2"/>)}
